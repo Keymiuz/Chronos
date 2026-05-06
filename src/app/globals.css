@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0b111a;
+  --bg-soft: #121824;
+  --panel: rgba(21, 29, 41, 0.82);
+  --panel-strong: rgba(16, 24, 36, 0.92);
+  --border: rgba(213, 162, 82, 0.22);
+  --text: #f7f2e8;
+  --muted: #9fb0c7;
+  --accent: #f16a2d;
+  --accent-soft: rgba(241, 106, 45, 0.14);
+  --success: #63cfa4;
+  --warning: #d5a252;
+  --danger: #ff6771;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(241, 106, 45, 0.14), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(18, 56, 81, 0.28), transparent 34%),
+    linear-gradient(180deg, #0f1622 0%, #0b111a 100%);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background: transparent;
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(241, 106, 45, 0.35);
+}
+
+.panel-surface {
+  background: linear-gradient(180deg, rgba(21, 29, 41, 0.92) 0%, rgba(13, 19, 30, 0.95) 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 48px rgba(3, 8, 20, 0.35);
+}
+
+.data-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(213, 162, 82, 0.4) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(213, 162, 82, 0.35);
+  border-radius: 999px;
+}
+
+@keyframes tv-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(241, 106, 45, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(241, 106, 45, 0);
+  }
+}
+
+@keyframes tv-scan {
+  from {
+    transform: translateY(-12%);
+  }
+  to {
+    transform: translateY(112%);
+  }
+}
+
+.tv-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+.tv-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.tv-live {
+  animation: tv-pulse 2s ease-out infinite;
+}
+
+.tv-scanline {
+  position: absolute;
+  inset-inline: 0;
+  height: 22%;
+  background: linear-gradient(
+    180deg,
+    rgba(120, 188, 255, 0) 0%,
+    rgba(120, 188, 255, 0.09) 50%,
+    rgba(120, 188, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: tv-scan 5.2s linear infinite;
+}
+
+.tv-panel > * {
+  position: relative;
+  z-index: 2;
+}
